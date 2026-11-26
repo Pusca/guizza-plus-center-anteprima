@@ -1,0 +1,13 @@
+{
+  "name": "Guizza Plus Center",
+  "short_name": "GuizzaPC",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#29abe2",
+  "description": "Tennis e padel a Padova",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

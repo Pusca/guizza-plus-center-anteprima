@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guizza Plus Center | Tennis e padel a Padova</title>
+<meta name="description" content="Guizza Plus Center è il centro sportivo di Padova con 4 campi da tennis, 3 campi da padel e 3000 m² di area verde. Prenota un campo, scopri prezzi, maestri, corsi e scuola.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#eef1f3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta property="og:title" content="Guizza Plus Center | Tennis e padel a Padova">
+<meta property="og:description" content="4 campi da tennis, 3 campi da padel, 3000 m² di verde. Prenota un campo o una lezione.">
+<meta property="og:image" content="img/icon-512.png">
+<link rel="preload" href="fonts/miso-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script>
+  // Sport scelto: applicato subito per evitare il cambio di colore al caricamento.
+  (function () {
+    var s = location.hash === '#padel' ? 'padel' : location.hash === '#tennis' ? 'tennis' : null;
+    try { s = s || localStorage.getItem('gpc_sport'); } catch (e) {}
+    document.documentElement.dataset.sport = s === 'padel' ? 'padel' : 'tennis';
+  })();
+</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Salta al contenuto</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#main" aria-label="Guizza Plus Center, inizio pagina">
+    <img src="img/logo-mark.webp" alt="" width="533" height="550">
+    <span class="brand-name">Guizza<br>Plus Center</span>
+  </a>
+  <nav class="top-nav" aria-label="Sezioni">
+    <a href="#prezzi">Prezzi</a>
+    <a href="#soci">Soci</a>
+    <a href="#maestri">Maestri</a>
+    <a href="#corsi">Corsi</a>
+    <a href="#centro">Il centro</a>
+    <a href="#contatti">Contatti</a>
+  </nav>
+  <div class="sport-switch" role="group" aria-label="Scegli lo sport">
+    <button type="button" data-set-sport="tennis" aria-pressed="true">Tennis</button>
+    <button type="button" data-set-sport="padel" aria-pressed="false">Padel</button>
+    <span class="sport-thumb" aria-hidden="true"></span>
+  </div>
+  <a class="btn top-book" href="https://guizzapluscenter.wansport.com/manager#gestione-prenotazioni/pannello" target="_blank" rel="noopener">Prenota un campo</a>
+</header>
+
+<main id="main">
+
+<!-- ============ APERTURA ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-photo" aria-hidden="true">
+    <img data-only="tennis" src="img/foto-tennis-hero.webp" alt="" width="1800" height="1200">
+    <img data-only="padel" src="img/foto-padel-hero.webp" alt="" width="1800" height="1200">
+  </div>
+  <canvas class="logo3d" id="logo3d-hero" aria-hidden="true"></canvas>
+
+  <div class="hero-copy">
+    <p class="kicker">Tennis e padel a Padova</p>
+    <h1 id="hero-title">
+      <span data-only="tennis">Servi, rispondi, vinci.</span>
+      <span data-only="padel">Facile, veloce, contagioso.</span>
+    </h1>
+    <p class="hero-lead" data-only="tennis">Quattro campi, maestri nazionali FITP e una scuola per ogni età. Vieni a provare: la prima lezione di prova è gratuita.</p>
+    <p class="hero-lead" data-only="padel">Tre campi, maestri nazionali FITP e corsi per ogni livello. Semplice da imparare, difficile smettere.</p>
+    <div class="hero-actions">
+      <a class="btn btn-ball" href="https://guizzapluscenter.wansport.com/manager#gestione-prenotazioni/pannello" target="_blank" rel="noopener">Prenota un campo</a>
+      <a class="btn btn-line" href="https://wa.me/393661372333?text=Ciao%2C%20vorrei%20una%20prova%20gratuita" target="_blank" rel="noopener">Prova gratuita</a>
+    </div>
+  </div>
+
+  <ul class="hero-facts">
+    <li><b>4</b>campi da tennis</li>
+    <li><b>3</b>campi da padel</li>
+    <li><b>3000 m²</b>di area verde</li>
+  </ul>
+</section>
+
+<!-- ============ PREZZI ============ -->
+<section class="panel on-color" id="prezzi" aria-labelledby="prezzi-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="prezzi-title">Quanto costa giocare</h2>
+      <p class="lead">Scegli come vuoi giocare e vedi subito il prezzo. I soci pagano meno su ogni campo.</p>
+    </div>
+
+    <div class="calc" id="calc">
+      <div class="seg seg-tabs" role="tablist" aria-label="Cosa vuoi prenotare">
+        <button type="button" role="tab" data-calc-tab="campo" aria-selected="true">Affitto campo</button>
+        <button type="button" role="tab" data-calc-tab="lezione" aria-selected="false">Lezione con maestro</button>
+      </div>
+      <div class="calc-body">
+        <div class="calc-controls" id="calc-controls"></div>
+        <div class="calc-result" aria-live="polite">
+          <p class="calc-label" id="calc-label"></p>
+          <p class="calc-price"><span id="calc-price">€ 9</span><small id="calc-unit">a persona</small></p>
+          <p class="calc-note" id="calc-note"></p>
+          <p class="calc-saving" id="calc-saving"></p>
+          <a class="btn btn-ball" id="calc-cta" href="https://guizzapluscenter.wansport.com/manager#gestione-prenotazioni/pannello" target="_blank" rel="noopener">Prenota un campo</a>
+        </div>
+      </div>
+    </div>
+
+    <details class="tables">
+      <summary>Tariffario completo</summary>
+
+      <div class="tables-grid" data-only="tennis">
+        <table>
+          <caption>Tennis, affitto campi all'aperto (a persona)</caption>
+          <thead><tr><th></th><th>Soci</th><th>Non soci</th></tr></thead>
+          <tbody>
+            <tr><th>Singolo, 1 ora</th><td>€ 9</td><td>€ 12</td></tr>
+            <tr><th>Singolo, 1 ora e 30</th><td>€ 13,50</td><td>€ 18</td></tr>
+            <tr><th>Singolo, 2 ore</th><td>€ 18</td><td>€ 24</td></tr>
+            <tr><th>Doppio, 1 ora</th><td>€ 5</td><td>€ 7</td></tr>
+            <tr><th>Doppio, 1 ora e 30</th><td>€ 7,50</td><td>€ 10</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>Tennis, affitto campi al coperto (a persona)</caption>
+          <thead><tr><th></th><th>Soci</th><th>Non soci</th></tr></thead>
+          <tbody>
+            <tr><th>Singolo, 1 ora</th><td>€ 12</td><td>€ 14</td></tr>
+            <tr><th>Singolo, 1 ora e 30</th><td>€ 18</td><td>€ 21</td></tr>
+            <tr><th>Singolo, 2 ore</th><td>€ 24</td><td>€ 28</td></tr>
+            <tr><th>Doppio, 1 ora</th><td>€ 7</td><td>€ 9</td></tr>
+            <tr><th>Doppio, 1 ora e 30</th><td>€ 10</td><td>€ 12</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="3">Luci: € 5 in più sul campo la sera.</td></tr></tfoot>
+        </table>
+        <table>
+          <caption>Tennis, lezioni estive da 60 minuti</caption>
+          <thead><tr><th></th><th>Istruttore 1° grado</th><th>Istruttore 2° grado</th><th>Maestro nazionale</th></tr></thead>
+          <tbody>
+            <tr><th>1 persona</th><td>€ 30</td><td>€ 35</td><td>€ 40</td></tr>
+            <tr><th>2 persone</th><td>€ 35</td><td>€ 40</td><td>€ 45</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>Tennis, lezioni invernali da 60 minuti</caption>
+          <thead><tr><th></th><th>Istruttore 1° grado</th><th>Istruttore 2° grado</th><th>Maestro nazionale</th></tr></thead>
+          <tbody>
+            <tr><th>1 persona</th><td>€ 38</td><td>€ 40</td><td>€ 45</td></tr>
+            <tr><th>2 persone</th><td>€ 43</td><td>€ 45</td><td>€ 50</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tables-grid" data-only="padel">
+        <table>
+          <caption>Padel, affitto campi (a persona)</caption>
+          <thead><tr><th></th><th>Soci</th><th>Non soci</th></tr></thead>
+          <tbody>
+            <tr><th>Lun–ven, 9:00–18:00</th><td>€ 11,50</td><td>€ 13</td></tr>
+            <tr><th>Lun–ven, 18:00–22:30</th><td>€ 14</td><td>€ 15,50</td></tr>
+            <tr><th>Sabato, domenica e festivi, 9:00–19:30</th><td>€ 11,50</td><td>€ 13</td></tr>
+            <tr><th>In due, lun–ven entro le 18:00 (60 minuti)</th><td>€ 8</td><td>€ 9</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>Padel, tariffa estiva per 1 ora e 30 (a persona)</caption>
+          <thead><tr><th></th><th>Soci</th><th>Non soci</th></tr></thead>
+          <tbody>
+            <tr><th>8:30–12:30 e 14:30–18:00</th><td>€ 10</td><td>€ 11</td></tr>
+            <tr><th>12:30–14:30</th><td>€ 11,50</td><td>€ 13</td></tr>
+            <tr><th>Sera, sabato e domenica</th><td>€ 13</td><td>€ 14,50</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>Padel, lezioni (totale e quota a testa)</caption>
+          <thead><tr><th></th><th>Istruttore 1° grado</th><th>Istruttore 2° grado</th><th>Maestro nazionale</th></tr></thead>
+          <tbody>
+            <tr><th>1 persona</th><td>€ 35</td><td>€ 40</td><td>€ 45</td></tr>
+            <tr><th>2 persone</th><td>€ 46 <small>(23 a testa)</small></td><td>€ 50 <small>(25 a testa)</small></td><td>€ 54 <small>(27 a testa)</small></td></tr>
+            <tr><th>3 persone</th><td>€ 51 <small>(17 a testa)</small></td><td>€ 54 <small>(18 a testa)</small></td><td>€ 66 <small>(22 a testa)</small></td></tr>
+            <tr><th>4 persone</th><td>€ 52 <small>(13 a testa)</small></td><td>€ 54 <small>(13,50 a testa)</small></td><td>€ 66 <small>(16,50 a testa)</small></td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>Padel, pacchetto da 4 lezioni</caption>
+          <thead><tr><th></th><th>Istruttore 1° grado</th><th>Istruttore 2° grado</th><th>Maestro nazionale</th></tr></thead>
+          <tbody>
+            <tr><th>1 persona</th><td>€ 125</td><td>€ 145</td><td>€ 160</td></tr>
+            <tr><th>2 persone</th><td>€ 165</td><td>€ 180</td><td>€ 195</td></tr>
+            <tr><th>3 persone</th><td>€ 185</td><td>€ 195</td><td>€ 240</td></tr>
+            <tr><th>4 persone</th><td>€ 185</td><td>€ 195</td><td>€ 240</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ SOCI ============ -->
+<section class="sec" id="soci" aria-labelledby="soci-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="soci-title">Diventa socio</h2>
+      <p class="lead">Tre quote, un'idea sola: giocare di più spendendo meno. Da giugno ogni quota costa la metà.</p>
+    </div>
+
+    <div class="packs">
+      <article class="pack">
+        <h3>Pack Play</h3>
+        <p class="pack-price">€ 50</p>
+        <ul>
+          <li>Campi prenotabili dall'app con <b>7 giorni</b> di anticipo</li>
+          <li>Sconto orario sull'affitto dei campi</li>
+          <li>Tessera FITP non agonistica</li>
+          <li>Agevolazioni su borsellino e conto crediti</li>
+          <li>Lezione privata gratuita per l'accesso ai corsi under 18</li>
+        </ul>
+      </article>
+      <article class="pack">
+        <h3>Pack Center</h3>
+        <p class="pack-price">€ 67</p>
+        <ul>
+          <li>Campi prenotabili dall'app con <b>14 giorni</b> di anticipo</li>
+          <li>Sconto orario sull'affitto dei campi</li>
+          <li>Tessera FITP non agonistica</li>
+          <li>Agevolazioni su borsellino e conto crediti</li>
+          <li>Lezione privata gratuita per l'accesso ai corsi under 18</li>
+          <li>T-shirt Plus Center</li>
+        </ul>
+      </article>
+      <article class="pack pack-new">
+        <p class="pack-flag">Novità</p>
+        <h3>Pack Dual</h3>
+        <p class="pack-price">€ 80</p>
+        <ul>
+          <li>Quota associativa valida a <b>Guizza e Villa Ferri</b></li>
+          <li>Campi prenotabili dall'app con <b>14 giorni</b> di anticipo</li>
+          <li>Sconto orario sull'affitto dei campi</li>
+          <li>Tessera FITP non agonistica</li>
+          <li>Agevolazioni su borsellino e conto crediti</li>
+          <li>Lezione privata gratuita per l'accesso ai corsi under 18</li>
+          <li>Un capo d'abbigliamento</li>
+          <li>Possibilità di avere un'ora fissa</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="wallet">
+      <div class="wallet-copy">
+        <h3>Il borsellino che ti regala credito</h3>
+        <p>Riservato ai soci: ricarichi il conto crediti e ti ritrovi più di quanto hai versato.</p>
+        <div class="seg" role="group" aria-label="Quanto ricarichi">
+          <button type="button" data-wallet="50" aria-pressed="false">€ 50</button>
+          <button type="button" data-wallet="100" aria-pressed="true">€ 100</button>
+          <button type="button" data-wallet="200" aria-pressed="false">€ 200</button>
+        </div>
+      </div>
+      <p class="wallet-out" aria-live="polite">Giochi per <b id="wallet-get">€ 115</b><span id="wallet-gift">€ 15 in omaggio</span></p>
+    </div>
+
+    <p class="join">
+      <a class="btn btn-ink" href="pdf/domanda-di-associazione.pdf" target="_blank" rel="noopener">Scarica la domanda di associazione</a>
+      <a class="btn btn-ghost" href="#contatti" data-topic="Vorrei diventare socio">Chiedi in segreteria</a>
+    </p>
+  </div>
+</section>
+
+<!-- ============ MOTTO ============ -->
+<div class="shout">
+  <img data-only="tennis" src="img/foto-tennis-rete.webp" alt="" width="1800" height="1200" loading="lazy">
+  <img data-only="padel" src="img/foto-padel-gioco.webp" alt="" width="1800" height="1200" loading="lazy">
+  <div class="shout-text">
+    <p>Game. Play. Win!</p>
+    <p>Tra tornei, eventi e iniziative, al Plus Center non ci si annoia mai.</p>
+  </div>
+</div>
+
+<!-- ============ MAESTRI ============ -->
+<section class="sec" id="maestri" aria-labelledby="maestri-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="maestri-title">I maestri</h2>
+      <p class="lead" data-only="tennis">Che tu voglia fare agonismo o solo maneggiare meglio la racchetta, qui trovi chi ti segue colpo dopo colpo.</p>
+      <p class="lead" data-only="padel">Dalla prima bandeja al torneo: i maestri di padel ti portano in campo e ti ci fanno restare.</p>
+    </div>
+
+    <div data-only="tennis">
+      <ul class="coach-cards" aria-label="Maestri di tennis">
+        <li class="coach-card"><img src="img/carlo.webp" alt="Carlo Musiani in campo" width="640" height="960" loading="lazy"><div><h3>Carlo Musiani</h3><p>Maestro nazionale, responsabile del tennis</p></div></li>
+        <li class="coach-card"><img src="img/eugenio.webp" alt="Eugenio Galione con il cesto di palline" width="640" height="960" loading="lazy"><div><h3>Eugenio Galione</h3><p>Maestro nazionale</p></div></li>
+      </ul>
+      <ul class="roster" aria-label="Staff del tennis">
+        <li><span class="mono" aria-hidden="true">GD</span><div><h3>Gianluca Danieli</h3><p>Maestro nazionale</p></div></li>
+        <li><span class="mono" aria-hidden="true">JS</span><div><h3>Jessica Salvato</h3><p>Istruttrice di 2° grado</p></div></li>
+        <li><span class="mono" aria-hidden="true">MT</span><div><h3>Martina Toninato</h3><p>Istruttrice di 2° grado, il sabato</p></div></li>
+        <li><span class="mono" aria-hidden="true">FC</span><div><h3>Federico Cagnoni</h3><p>Istruttore di 1° grado</p></div></li>
+        <li><span class="mono" aria-hidden="true">FF</span><div><h3>Filippo Fanton</h3><p>Istruttore di 1° grado</p></div></li>
+        <li><span class="mono" aria-hidden="true">MM</span><div><h3>Mario Maroni</h3><p>Istruttore di 1° grado</p></div></li>
+        <li><span class="mono" aria-hidden="true">RA</span><div><h3>Riccardo Arese</h3><p>Istruttore di 1° grado, il sabato</p></div></li>
+        <li><span class="mono" aria-hidden="true">IT</span><div><h3>Irene Tognon</h3><p>Aiuto scuola</p></div></li>
+      </ul>
+    </div>
+
+    <div data-only="padel">
+      <ul class="coach-cards" aria-label="Maestri di padel">
+        <li class="coach-card"><img src="img/lucian.webp" alt="Lucian Lazarenco" width="500" height="900" loading="lazy"><div><h3>Lucian Lazarenco</h3><p>Maestro nazionale, responsabile del padel</p></div></li>
+      </ul>
+      <ul class="roster" aria-label="Staff del padel">
+        <li><span class="mono" aria-hidden="true">ET</span><div><h3>Edoardo Tresoldi</h3><p>Maestro nazionale</p></div></li>
+        <li><span class="mono" aria-hidden="true">GM</span><div><h3>Giulia Marini</h3><p>Istruttrice di 2° grado</p></div></li>
+        <li><span class="mono" aria-hidden="true">TM</span><div><h3>Tommaso Mazzilli</h3><p>Istruttore di 2° grado</p></div></li>
+      </ul>
+    </div>
+
+    <p class="join"><a class="btn btn-ink" href="#prezzi" data-open-lesson>Vedi i prezzi delle lezioni</a></p>
+  </div>
+</section>
+
+<!-- ============ CORSI E SCUOLA ============ -->
+<section class="sec" id="corsi" aria-labelledby="corsi-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="corsi-title">Corsi e scuola</h2>
+      <p class="lead">Per i ragazzi c'è la scuola, per i grandi ci sono i corsi. Per tutti servono tessera FITP e certificato medico.</p>
+    </div>
+
+    <div class="courses-layout">
+    <figure class="courses-photo">
+      <img data-only="tennis" src="img/foto-tennis-mano.webp" alt="Racchetta e palline in mano su un campo in terra rossa" width="1400" height="933" loading="lazy">
+      <img data-only="padel" src="img/foto-padel-racchette.webp" alt="Racchette e palline da padel sul campo" width="1400" height="933" loading="lazy">
+    </figure>
+    <div class="courses">
+      <details class="course" data-only="tennis" open>
+        <summary><h3>Scuola tennis</h3><span>da € 600</span></summary>
+        <div class="course-body">
+          <dl>
+            <div><dt>Quando</dt><dd>Dal 28 settembre 2026, in 9 mensilità (10 o 11 per l'agonistica).</dd></div>
+            <div><dt>Gruppi</dt><dd>Allievi divisi per livello ed età.</dd></div>
+            <div><dt>Scuola</dt><dd>Scuola 1, 2 e 3: una, due o tre lezioni a settimana. Scuola 2 e 3 Viola: due o tre lezioni a settimana più 4 clinic con Matteo Viola. Da € 600 a € 1.700.</dd></div>
+            <div><dt>Agonistica</dt><dd>Start, Under 10, Agonistica 2, 3 e 3 Plus, da € 1.750 a € 3.160. Cinque clinic con Matteo Viola: € 140.</dd></div>
+            <div><dt>Pagamento</dt><dd>In 3 rate. Sconto del 5% con rata unica, del 10% se iscrivi anche un fratello o una sorella, del 10% per le lezioni prima delle 14:30–15:00.</dd></div>
+          </dl>
+          <a class="btn btn-ink" href="#contatti" data-topic="Vorrei informazioni sulla scuola tennis">Chiedi informazioni</a>
+        </div>
+      </details>
+
+      <details class="course" data-only="tennis">
+        <summary><h3>Corsi tennis per adulti</h3><span>da € 170</span></summary>
+        <div class="course-body">
+          <dl>
+            <div><dt>Quando</dt><dd>Dal 5 ottobre 2026 al 30 giugno 2027, programma in 9 mensilità.</dd></div>
+            <div><dt>Pacchetti</dt><dd>Bronze, Silver e Platinum da 10 lezioni; Bronze e Silver da 20 lezioni. Da € 170 a € 380.</dd></div>
+            <div><dt>Speciali</dt><dd>Adulti Clinic con Matteo Viola € 340, Multi Training € 335.</dd></div>
+            <div><dt>Iscrizione</dt><dd>Al corso si aggiunge la quota Pack Play da € 50.</dd></div>
+            <div><dt>Pagamento</dt><dd>In 3 rate.</dd></div>
+          </dl>
+          <a class="btn btn-ink" href="#contatti" data-topic="Vorrei informazioni sui corsi tennis per adulti">Chiedi informazioni</a>
+        </div>
+      </details>
+
+      <details class="course" data-only="padel" open>
+        <summary><h3>Scuola padel</h3><span>da € 525</span></summary>
+        <div class="course-body">
+          <dl>
+            <div><dt>Quando</dt><dd>Dal 28 settembre 2026, in 9 o 10 mensilità.</dd></div>
+            <div><dt>Gruppi</dt><dd>Allievi divisi per livello tecnico ed età.</dd></div>
+            <div><dt>Pacchetti</dt><dd>Scuola, pre-agonistica e agonistica, da € 525 a € 2.480.</dd></div>
+            <div><dt>Pagamento</dt><dd>In 3 rate. Sconto del 5% con pagamento unico, del 10% se iscrivi anche un fratello o una sorella.</dd></div>
+          </dl>
+          <a class="btn btn-ink" href="#contatti" data-topic="Vorrei informazioni sulla scuola padel">Chiedi informazioni</a>
+        </div>
+      </details>
+
+      <details class="course" data-only="padel">
+        <summary><h3>Corsi padel per adulti</h3><span>da € 200</span></summary>
+        <div class="course-body">
+          <dl>
+            <div><dt>Quando</dt><dd>Corsi trimestrali da 10 lezioni di un'ora, dal 5 ottobre 2026 al 30 giugno 2027.</dd></div>
+            <div><dt>Orari</dt><dd>Lunedì, mercoledì e giovedì dalle 18 alle 22; sabato dalle 9 alle 13.</dd></div>
+            <div><dt>Pacchetti</dt><dd>Gold, gruppi da 3 persone: € 255. Silver, gruppi da 4 persone: € 200.</dd></div>
+            <div><dt>Iscrizione</dt><dd>€ 50.</dd></div>
+            <div><dt>Pagamento</dt><dd>In un'unica rata.</dd></div>
+          </dl>
+          <a class="btn btn-ink" href="#contatti" data-topic="Vorrei informazioni sui corsi padel per adulti">Chiedi informazioni</a>
+        </div>
+      </details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IL CENTRO ============ -->
+<section class="panel on-dark" id="centro" aria-labelledby="centro-title">
+  <div class="centro-photo" aria-hidden="true">
+    <img data-only="tennis" src="img/foto-tennis-alto.webp" alt="" width="1800" height="1012" loading="lazy">
+    <img data-only="padel" src="img/foto-padel-alto.webp" alt="" width="1800" height="1200" loading="lazy">
+  </div>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="centro-title">Il centro</h2>
+      <p class="lead">Un'associazione sportiva che fa questo mestiere da più di 30 anni, in un circolo pensato per tutti. Trascina il plastico per girarci attorno, tocca una zona per avvicinarti.</p>
+    </div>
+
+    <div class="plan">
+      <div class="plan-scene">
+        <canvas class="plan-3d" id="centro3d" aria-hidden="true"></canvas>
+        <svg class="plan-map" viewBox="0 0 400 260" role="group" aria-label="Mappa illustrativa del centro">
+          <defs><g id="t-court">
+              <rect width="52" height="110" rx="2" fill="#d2622e"/>
+              <path d="M6 8H46V102H6Z M12 8V102 M40 8V102 M12 32H40 M12 78H40 M26 32V78" fill="none" stroke="#fff" stroke-width="1.2"/>
+              <path d="M3 55H49" stroke="#fff" stroke-width="2"/>
+            </g><g id="p-court">
+              <rect width="42" height="84" rx="2" fill="#d5372a" stroke="#f4d2cc" stroke-width="2"/>
+              <path d="M2 24H40 M2 60H40 M21 24V60" fill="none" stroke="#fff" stroke-width="1.2"/>
+              <path d="M0 42H42" stroke="#fff" stroke-width="2"/>
+            </g></defs>
+          <rect x="4" y="4" width="392" height="252" rx="14" fill="#2f8f4e"/>
+          <g class="plan-area" data-plan="verde" tabindex="0" role="button" aria-label="Area verde">
+            <rect x="262" y="18" width="124" height="118" rx="10" fill="#3aa35c"/>
+            <g fill="#1f6f3a"><circle cx="286" cy="44" r="13"/><circle cx="330" cy="38" r="10"/><circle cx="364" cy="60" r="14"/><circle cx="300" cy="92" r="12"/><circle cx="346" cy="104" r="15"/></g>
+            <rect x="150" y="150" width="46" height="96" rx="8" fill="#3aa35c"/>
+            <g fill="#1f6f3a"><circle cx="172" cy="172" r="11"/><circle cx="176" cy="216" r="13"/></g>
+          </g>
+          <g class="plan-area" data-plan="tennis" tabindex="0" role="button" aria-label="Campi da tennis">
+            
+            <use href="#t-court" x="18" y="22"/><use href="#t-court" x="78" y="22"/><use href="#t-court" x="138" y="22"/><use href="#t-court" x="198" y="22"/>
+                      </g>
+          <g class="plan-area" data-plan="padel" tabindex="0" role="button" aria-label="Campi da padel">
+            
+            <use href="#p-court" x="214" y="156"/><use href="#p-court" x="268" y="156"/><use href="#p-court" x="322" y="156"/>
+          </g>
+          <g class="plan-area" data-plan="bar" tabindex="0" role="button" aria-label="Club house e terzo tempo">
+            <rect x="18" y="160" width="116" height="76" rx="6" fill="#f4f6f7"/>
+            <rect x="26" y="168" width="100" height="60" rx="3" fill="#293133"/>
+            <g fill="#e3f53c"><circle cx="48" cy="198" r="6"/><circle cx="76" cy="198" r="6"/><circle cx="104" cy="198" r="6"/></g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="plan-info" aria-live="polite">
+        <div class="seg seg-wrap" role="group" aria-label="Zone del centro">
+          <button type="button" data-plan-btn="tennis" aria-pressed="true">Tennis</button>
+          <button type="button" data-plan-btn="padel" aria-pressed="false">Padel</button>
+          <button type="button" data-plan-btn="bar" aria-pressed="false">Terzo tempo</button>
+          <button type="button" data-plan-btn="verde" aria-pressed="false">Area verde</button>
+        </div>
+        <h3 id="plan-title">4 campi da tennis</h3>
+        <p id="plan-text">All'aperto nella bella stagione, al coperto d'inverno: si gioca tutto l'anno, anche la sera con le luci.</p>
+      </div>
+    </div>
+
+    <ul class="life">
+      <li><h3>Eventi</h3><p>Ospiti speciali, musica e tanto divertimento: resta in contatto per conoscere il calendario.</p></li>
+      <li><h3>Tornei</h3><p>Interni, open e per categoria, compresi i tornei ufficiali FITP giovanili.</p></li>
+      <li><h3>Iniziative</h3><p>Plus Center è attenta ai temi green che riguardano il mondo dello sport, e non solo.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ REGALI E SEGRETERIA ============ -->
+<section class="sec" id="regali" aria-labelledby="regali-title">
+  <div class="wrap duo">
+    <div class="gift">
+      <img src="img/gift-card.webp" alt="Gift card Guizza Plus Center ricaricabile da 100 euro" width="1000" height="600" loading="lazy">
+      <h2 id="regali-title">Regala una partita</h2>
+      <p>Le gift card del Guizza Plus Center esistono in due versioni: un affitto campo oppure un credito da € 100. Le trovi in segreteria.</p>
+      <a class="btn btn-ink" href="#contatti" data-topic="Vorrei una gift card">Chiedi una gift card</a>
+    </div>
+    <div class="shop">
+      <h3>In segreteria trovi anche</h3>
+      <dl class="shop-list">
+        <div><dt>Palle da tennis</dt><dd>€ 8,50</dd></div>
+        <div><dt>Palle da padel</dt><dd>€ 6</dd></div>
+        <div><dt>Grip</dt><dd>€ 3</dd></div>
+        <div><dt>T-shirt in cotone</dt><dd>€ 10</dd></div>
+        <div><dt>Cappellino Guizza</dt><dd>€ 10</dd></div>
+        <div><dt>Noleggio racchetta</dt><dd>€ 2</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATTI ============ -->
+<section class="panel on-color" id="contatti" aria-labelledby="contatti-title">
+  <div class="wrap duo">
+    <div>
+      <h2 id="contatti-title">Vieni a trovarci</h2>
+      <p class="lead">Sport, divertimento e passione: passa dal circolo o scrivici, rispondiamo in fretta.</p>
+      <ul class="reach">
+        <li><a href="tel:+393661372333"><span>Telefono</span>366 137 2333</a></li>
+        <li><a href="https://wa.me/393661372333" target="_blank" rel="noopener"><span>WhatsApp</span>Scrivici in chat</a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&query=Guizza+Plus+Center+Padova" target="_blank" rel="noopener"><span>Indirizzo</span>Via Guido Gozzano, 35125 Padova</a></li>
+      </ul>
+      <div class="map" id="map">
+        <button type="button" class="btn btn-line" id="map-load">Mostra la mappa</button>
+      </div>
+      <ul class="social" aria-label="Social">
+        <li><a href="https://www.instagram.com/guizza_pluscenter/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.facebook.com/guizzapluscenter" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.tiktok.com/@plus_center" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="https://www.youtube.com/@pluscenter6745" target="_blank" rel="noopener">YouTube</a></li>
+      </ul>
+    </div>
+
+    <form class="form" id="form" action="invia.php" method="post" novalidate>
+      <h3>Scrivici</h3>
+      <label for="f-name">Nome</label>
+      <input id="f-name" name="first_name" type="text" autocomplete="given-name" required>
+      <label for="f-email">La tua email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required>
+      <label for="f-msg">Cosa vuoi sapere</label>
+      <textarea id="f-msg" name="message" rows="4" required></textarea>
+      <p class="hp" aria-hidden="true"><label>Lascia vuoto <input name="website" type="text" tabindex="-1" autocomplete="off"></label></p>
+      <button class="btn btn-ink" type="submit">Invia il messaggio</button>
+      <p class="form-status" id="form-status" role="status"></p>
+      <p class="form-fine">Usiamo i tuoi dati solo per risponderti.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <canvas class="logo3d logo3d-small" id="logo3d-foot" aria-hidden="true"></canvas>
+      <p><b>Guizza Plus Center</b><br>Società sportiva dilettantistica<br>Via Guido Gozzano, 35125 Padova</p>
+    </div>
+    <ul>
+      <li><a href="https://guizzapluscenter.wansport.com/manager#gestione-prenotazioni/pannello" target="_blank" rel="noopener">Prenota con Wansport</a></li>
+      <li><a href="pdf/domanda-di-associazione.pdf" target="_blank" rel="noopener">Domanda di associazione</a></li>
+      <li><a href="#contatti" data-topic="Vorrei lavorare con voi">Lavora con noi</a></li>
+    </ul>
+    <p class="foot-fine">© <span id="year">2026</span> Guizza Plus Center</p>
+  </div>
+</footer>
+
+<!-- Barra in basso (telefono) -->
+<nav class="dock" aria-label="Navigazione rapida">
+  <a href="#prezzi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6.500A6.500 6.500 0 1 0 17 17.500M5 10h8M5 14h8"/></svg>Prezzi</a>
+  <a href="#maestri"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.200 2 8 6"/></svg>Maestri</a>
+  <a class="dock-book" href="https://guizzapluscenter.wansport.com/manager#gestione-prenotazioni/pannello" target="_blank" rel="noopener" aria-label="Prenota un campo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.500 6C9 9 9 15 5.500 18M18.500 6C15 9 15 15 18.500 18"/></svg></a>
+  <a href="#corsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5zM7 11.500V16c1.500 1.500 3.200 2 5 2s3.500-.500 5-2v-4.500"/></svg>Corsi</a>
+  <a href="#contatti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Contatti</a>
+</nav>
+
+<!-- Assistente -->
+<button type="button" class="chat-btn" id="chat-btn" aria-expanded="false" aria-controls="chat-panel">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/></svg><span>Chiedi all'assistente</span>
+</button>
+<div class="chat-panel" id="chat-panel" hidden>
+  <div class="chat-head"><b>Assistente Guizza Plus Center</b><button type="button" id="chat-close" aria-label="Chiudi l'assistente">Chiudi</button></div>
+  <div class="chat-frame" id="chat-frame"></div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
