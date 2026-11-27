@@ -162,7 +162,7 @@ const PLAN = {
   bar: ['Terzo tempo', 'Bar, musica, aperitivi. Il terzo tempo da noi è una cosa seria: prenditi una pausa e recupera le energie.'],
   verde: ['3000 m² di verde', 'Un circolo immerso nel verde, per staccare davvero anche quando non sei in campo.'],
 };
-const PLAN_ALL = ['Tutto il centro', 'Dal cancello: i tennis a sinistra, la club house al centro, il verde subito a destra e il padel in fondo. Tocca una zona per avvicinarti.'];
+const PLAN_ALL = ['Tutto il centro', 'Dal cancello: gli spogliatoi e la club house con la veranda, i tennis a sinistra, il verde subito a destra e il padel in fondo.'];
 let centro = null, planKey = null;
 // key nullo (o la zona già scelta) riporta alla vista d'insieme.
 function setPlan(key, opts) {
@@ -270,7 +270,7 @@ const planCanvas = $('#centro3d');
 new IntersectionObserver((entries, io) => {
   if (!entries[0].isIntersecting) return;
   io.disconnect();
-  import('./centro3d.js').then(({ mountCentro }) => {
+  import('./centro3d.js?v=3').then(({ mountCentro }) => {
     centro = mountCentro(planCanvas, { onSelect: key => { if (key !== planKey) setPlan(key); } });
     if (!centro) return;
     root.classList.add('has-centro3d');

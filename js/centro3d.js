@@ -1,5 +1,6 @@
 // Plastico 3D del centro, visto dall'ingresso: i 4 campi da tennis a sinistra, gli spogliatoi appena dentro
-// il cancello, la club house al centro, l'area verde subito a destra e i 3 campi da padel in fondo a destra.
+// il cancello, la club house di traverso sul vialetto (ci si passa dentro) con la veranda coperta a fianco,
+// l'area verde subito a destra e i 3 campi da padel in fondo a destra.
 // Si ruota trascinando; toccando una zona ci si avvicina, toccando fuori si torna alla vista d'insieme.
 // Proporzioni illustrative.
 import * as THREE from '../vendor/three.module.min.js';
@@ -120,9 +121,10 @@ function buildCentro() {
   };
   slab(43, 29, 3, 0.7, '#3f9f5a', -0.82);
   slab(44, 30, 3.4, 0.6, '#1f2a2d', -1.6);
-  // Vialetto: dal cancello (davanti) sale tra i tennis a sinistra e la club house, con il ramo verso il padel.
+  // Vialetto: dal cancello porta dritto dentro la club house; si esce dal retro verso i campi.
   const paving = mat('#e7dcc6'), brick = mat('#c98a63');
-  box(2.4, 0.02, 27.4, paving, -4.9, 0.011, 0.3, world, false);
+  box(2.4, 0.02, 6.4, paving, -4.9, 0.011, 10.7, world, false);
+  box(2.4, 0.02, 2.6, paving, -4.9, 0.011, -0.8, world, false);
   box(13.8, 0.02, 1.6, paving, 0.9, 0.012, -1.3, world, false);
   // Cancello d'ingresso
   [-6.2, -3.6].forEach(x => box(0.22, 1.5, 0.22, mat('#293133'), x, 0.75, 13.7, world));
@@ -166,29 +168,35 @@ function buildCentro() {
     [-4.2, 4.2].forEach(z => box(4.3, 0.07, 0.09, steel, 0, 1.58, z, g));
   });
 
-  // Al centro: gli spogliatoi appena dopo il cancello, poi la club house con la terrazza del terzo tempo sul verde
-  const bar = zone('bar', 0.6, 6.2, 8.6, 13, { dist: 27, angle: 0.3 });
-  box(4.2, 2.2, 8, mat('#f4f6f7'), -0.4, 1.1, -2.2, bar);
-  box(4.9, 0.22, 8.7, mat('#293133'), -0.4, 2.31, -2.2, bar);
-  box(0.06, 1.3, 3, new THREE.MeshStandardMaterial({ color: '#29abe2', roughness: 0.2, metalness: 0.2 }), 1.73, 1.0, -3.4, bar, false);
-  box(0.06, 1.7, 1, mat('#ff2800'), 1.73, 0.85, -0.3, bar, false);
-  box(2.4, 0.06, 8, mat('#d9c9a8'), 2.9, 0.03, -2.2, bar, false);       // terrazza
-  [-4.8, -2.2, 0.4].forEach(z => {
-    const g = new THREE.Group(); g.position.set(2.9, 0, z); bar.add(g);
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.5, 6), mat('#293133')); pole.position.y = 0.75; g.add(pole);
-    const top = new THREE.Mesh(new THREE.ConeGeometry(0.95, 0.4, 8), mat('#e3f53c', { flatShading: true })); top.position.y = 1.6; top.castShadow = true; g.add(top);
-    const table = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.06, 16), mat('#ffffff')); table.position.y = 0.55; g.add(table);
+  // Al centro: gli spogliatoi appena dopo il cancello, poi la club house di traverso sul vialetto
+  // (si passa per forza da lì) e, al suo fianco, la veranda coperta del terzo tempo.
+  const bar = zone('bar', -0.8, 6.4, 10.8, 12.4, { dist: 28, angle: 0.25 });
+  box(5.2, 2.4, 7, mat('#f4f6f7'), -2.8, 1.2, -2.4, bar);                 // club house
+  box(5.9, 0.22, 7.7, mat('#293133'), -2.8, 2.51, -2.4, bar);
+  box(1.3, 1.8, 0.06, mat('#ff2800'), -4.1, 0.9, 1.13, bar, false);       // ingresso dal vialetto
+  box(1.3, 1.8, 0.06, mat('#ff2800'), -4.1, 0.9, -5.93, bar, false);      // uscita verso i campi
+  box(2.2, 1.2, 0.06, new THREE.MeshStandardMaterial({ color: '#29abe2', roughness: 0.2, metalness: 0.2 }), -1.8, 1.15, 1.13, bar, false);
+  // Veranda coperta
+  box(5.6, 0.06, 7, mat('#d9c9a8'), 2.6, 0.03, -2.4, bar, false);
+  [-5.75, -2.4, 0.95].forEach(z => box(0.12, 2, 0.12, mat('#293133'), 5.3, 1, z, bar));
+  [-5.84, 1.04].forEach(z => box(5.6, 0.12, 0.12, mat('#293133'), 2.6, 1.98, z, bar));
+  box(0.12, 0.12, 7, mat('#293133'), 5.3, 1.98, -2.4, bar);
+  box(5.7, 0.08, 7.1, new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.5, roughness: 0.4, depthWrite: false }), 2.6, 2.08, -2.4, bar, false);
+  [[1.5, -4.4], [3.9, -4.4], [1.5, -2.4], [3.9, -2.4], [1.5, -0.4], [3.9, -0.4]].forEach(([x, z]) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); bar.add(g);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.55, 6), mat('#293133')); leg.position.y = 0.3; g.add(leg);
+    const table = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.06, 16), mat('#e3f53c')); table.position.y = 0.58; g.add(table);
   });
-  box(4.2, 1.8, 2.8, mat('#e9edef'), -0.4, 0.9, 4.8, bar);                // spogliatoi
-  box(4.7, 0.2, 3.3, mat('#5b676b'), -0.4, 1.9, 4.8, bar);
-  box(0.9, 1.4, 0.06, mat('#29abe2'), -0.4, 0.7, 6.23, bar, false);
+  box(4.2, 1.8, 2.8, mat('#e9edef'), 1.0, 0.9, 4.6, bar);                 // spogliatoi
+  box(4.7, 0.2, 3.3, mat('#5b676b'), 1.0, 1.9, 4.6, bar);
+  box(0.06, 1.4, 0.9, mat('#29abe2'), -1.13, 0.7, 4.6, bar, false);
 
   // Area verde: subito a destra dell'ingresso
   const verde = zone('verde', 12.9, 7.2, 15, 12.4, { dist: 28, angle: 0.6 });
   [[-5.6, -4.2, 1.1], [-1.6, -4.6, 1.4], [2.8, -4, 1.1], [6, -2, 1.4], [-3.2, 0.2, 1.0], [1.4, 1.2, 1.3], [5.6, 2.6, 1.0], [-5.4, 4.4, 1.2], [-0.6, 4.8, 0.9], [4, 5, 1.2]].forEach(([x, z, s]) => tree(x, z, s, verde));
   box(1.6, 0.1, 0.5, mat('#e7dcc6'), -3, 0.3, -2.2, verde);   // panchina
   // Qualche albero anche dietro la club house
-  [[1, -6, 1.1], [-1.4, -10.6, 1.0], [2.6, -11.6, 0.9], [-20.6, 13.6, 0.8], [19.6, -10.4, 1.1], [19.2, -4.2, 0.9]].forEach(([x, z, s]) => tree(x, z, s, world));
+  [[1, -6, 1.1], [-3.8, -7.4, 1.0], [-1.4, -10.6, 1.0], [2.6, -11.6, 0.9], [-20.6, 13.6, 0.8], [19.6, -10.4, 1.1], [19.2, -4.2, 0.9]].forEach(([x, z, s]) => tree(x, z, s, world));
 
   return { world, zones };
 }
