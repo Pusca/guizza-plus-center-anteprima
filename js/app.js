@@ -162,19 +162,27 @@ const PLAN = {
   bar: ['Terzo tempo', 'Bar, musica, aperitivi. Il terzo tempo da noi è una cosa seria: prenditi una pausa e recupera le energie.'],
   verde: ['3000 m² di verde', 'Un circolo immerso nel verde, per staccare davvero anche quando non sei in campo.'],
 };
-let centro = null;
+const PLAN_ALL = ['Tutto il centro', 'Dal cancello: i tennis a sinistra, la club house al centro, il verde subito a destra e il padel in fondo. Tocca una zona per avvicinarti.'];
+let centro = null, planKey = null;
+// key nullo (o la zona già scelta) riporta alla vista d'insieme.
 function setPlan(key, opts) {
+  if (key === planKey) key = null;
+  planKey = key;
   if (centro) centro.select(key, opts);
-  $$('[data-plan]').forEach(g => g.classList.toggle('is-on', g.dataset.plan === key));
+  $$('[data-plan]').forEach(g => g.classList.toggle('is-on', !key || g.dataset.plan === key));
   $$('[data-plan-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.planBtn === key)));
-  $('#plan-title').textContent = PLAN[key][0];
-  $('#plan-text').textContent = PLAN[key][1];
+  const [title, text] = PLAN[key] || PLAN_ALL;
+  $('#plan-title').textContent = title;
+  $('#plan-text').textContent = text;
 }
 $$('[data-plan]').forEach(g => {
   g.addEventListener('click', () => setPlan(g.dataset.plan));
   g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPlan(g.dataset.plan); } });
 });
 $$('[data-plan-btn]').forEach(b => b.addEventListener('click', () => setPlan(b.dataset.planBtn)));
+// Un tocco fuori dal plastico e dai suoi pulsanti (o Esc) torna indietro.
+document.addEventListener('click', e => { if (planKey && !e.target.closest('[data-plan], [data-plan-btn], #centro3d')) setPlan(null); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && planKey) setPlan(null); });
 
 /* ---------- Contatti ---------- */
 $$('[data-topic]').forEach(a => a.addEventListener('click', () => {
@@ -247,7 +255,7 @@ $('#year').textContent = new Date().getFullYear();
 
 /* ---------- Avvio ---------- */
 setSport(root.dataset.sport === 'padel' ? 'padel' : 'tennis', { turn: false });
-setPlan('tennis');
+setPlan(null);
 
 // Il 3D si carica dopo il resto: la pagina funziona anche senza.
 import('./logo3d.js').then(({ mountLogo }) => {
@@ -263,10 +271,10 @@ new IntersectionObserver((entries, io) => {
   if (!entries[0].isIntersecting) return;
   io.disconnect();
   import('./centro3d.js').then(({ mountCentro }) => {
-    centro = mountCentro(planCanvas, { onSelect: key => setPlan(key) });
+    centro = mountCentro(planCanvas, { onSelect: key => { if (key !== planKey) setPlan(key); } });
     if (!centro) return;
     root.classList.add('has-centro3d');
-    centro.select('tennis', { zoom: false });
+    centro.select(planKey);
   }).catch(() => {});
 }, { rootMargin: '600px' }).observe(planCanvas.parentElement);
 

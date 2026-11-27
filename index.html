@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Guizza Plus Center | Tennis e padel a Padova</title>
 <meta name="description" content="Guizza Plus Center è il centro sportivo di Padova con 4 campi da tennis, 3 campi da padel e 3000 m² di area verde. Prenota un campo, scopri prezzi, maestri, corsi e scuola.">
-<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#eef1f3">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/favicon.png" type="image/png">
@@ -25,7 +24,14 @@
     document.documentElement.dataset.sport = s === 'padel' ? 'padel' : 'tennis';
   })();
 </script>
-
+<!-- Google tag (gtag.js): stesso ID del sito precedente -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BE73LS30FL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BE73LS30FL');
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Salta al contenuto</a>
@@ -293,12 +299,9 @@
       <ul class="roster" aria-label="Staff del tennis">
         <li><span class="mono" aria-hidden="true">GD</span><div><h3>Gianluca Danieli</h3><p>Maestro nazionale</p></div></li>
         <li><span class="mono" aria-hidden="true">JS</span><div><h3>Jessica Salvato</h3><p>Istruttrice di 2° grado</p></div></li>
-        <li><span class="mono" aria-hidden="true">MT</span><div><h3>Martina Toninato</h3><p>Istruttrice di 2° grado, il sabato</p></div></li>
         <li><span class="mono" aria-hidden="true">FC</span><div><h3>Federico Cagnoni</h3><p>Istruttore di 1° grado</p></div></li>
         <li><span class="mono" aria-hidden="true">FF</span><div><h3>Filippo Fanton</h3><p>Istruttore di 1° grado</p></div></li>
         <li><span class="mono" aria-hidden="true">MM</span><div><h3>Mario Maroni</h3><p>Istruttore di 1° grado</p></div></li>
-        <li><span class="mono" aria-hidden="true">RA</span><div><h3>Riccardo Arese</h3><p>Istruttore di 1° grado, il sabato</p></div></li>
-        <li><span class="mono" aria-hidden="true">IT</span><div><h3>Irene Tognon</h3><p>Aiuto scuola</p></div></li>
       </ul>
     </div>
 
@@ -399,7 +402,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 id="centro-title">Il centro</h2>
-      <p class="lead">Un'associazione sportiva che fa questo mestiere da più di 30 anni, in un circolo pensato per tutti. Trascina il plastico per girarci attorno, tocca una zona per avvicinarti.</p>
+      <p class="lead">Un'associazione sportiva che fa questo mestiere da più di 30 anni, in un circolo pensato per tutti. Trascina il plastico per girarci attorno, tocca una zona per avvicinarti e tocca fuori per tornare indietro.</p>
     </div>
 
     <div class="plan">
@@ -416,37 +419,36 @@
               <path d="M0 42H42" stroke="#fff" stroke-width="2"/>
             </g></defs>
           <rect x="4" y="4" width="392" height="252" rx="14" fill="#2f8f4e"/>
-          <g class="plan-area" data-plan="verde" tabindex="0" role="button" aria-label="Area verde">
-            <rect x="262" y="18" width="124" height="118" rx="10" fill="#3aa35c"/>
-            <g fill="#1f6f3a"><circle cx="286" cy="44" r="13"/><circle cx="330" cy="38" r="10"/><circle cx="364" cy="60" r="14"/><circle cx="300" cy="92" r="12"/><circle cx="346" cy="104" r="15"/></g>
-            <rect x="150" y="150" width="46" height="96" rx="8" fill="#3aa35c"/>
-            <g fill="#1f6f3a"><circle cx="172" cy="172" r="11"/><circle cx="176" cy="216" r="13"/></g>
+          <path d="M146 8H168V252H146Z M168 112H250V126H168Z" fill="#e7dcc6"/>
+          <g class="plan-area is-on" data-plan="verde" tabindex="0" role="button" aria-label="Area verde">
+            <rect x="250" y="140" width="134" height="106" rx="10" fill="#3aa35c"/>
+            <g fill="#1f6f3a"><circle cx="272" cy="162" r="12"/><circle cx="312" cy="158" r="10"/><circle cx="356" cy="170" r="14"/><circle cx="290" cy="204" r="12"/><circle cx="334" cy="216" r="14"/><circle cx="366" cy="226" r="9"/></g>
           </g>
-          <g class="plan-area" data-plan="tennis" tabindex="0" role="button" aria-label="Campi da tennis">
-            
-            <use href="#t-court" x="18" y="22"/><use href="#t-court" x="78" y="22"/><use href="#t-court" x="138" y="22"/><use href="#t-court" x="198" y="22"/>
-                      </g>
-          <g class="plan-area" data-plan="padel" tabindex="0" role="button" aria-label="Campi da padel">
-            
-            <use href="#p-court" x="214" y="156"/><use href="#p-court" x="268" y="156"/><use href="#p-court" x="322" y="156"/>
+          <g class="plan-area is-on" data-plan="tennis" tabindex="0" role="button" aria-label="Campi da tennis">
+            <rect x="22" y="121" width="124" height="14" fill="#c98a63"/>
+            <use href="#t-court" transform="translate(34 61) rotate(-90) scale(.9)"/><use href="#t-court" transform="translate(34 113) rotate(-90) scale(.9)"/><use href="#t-court" transform="translate(34 190) rotate(-90) scale(.9)"/><use href="#t-court" transform="translate(34 242) rotate(-90) scale(.9)"/>
           </g>
-          <g class="plan-area" data-plan="bar" tabindex="0" role="button" aria-label="Club house e terzo tempo">
-            <rect x="18" y="160" width="116" height="76" rx="6" fill="#f4f6f7"/>
-            <rect x="26" y="168" width="100" height="60" rx="3" fill="#293133"/>
-            <g fill="#e3f53c"><circle cx="48" cy="198" r="6"/><circle cx="76" cy="198" r="6"/><circle cx="104" cy="198" r="6"/></g>
+          <g class="plan-area is-on" data-plan="padel" tabindex="0" role="button" aria-label="Campi da padel">
+            <use href="#p-court" transform="translate(284 44) rotate(-90) scale(.8)"/><use href="#p-court" transform="translate(284 80) rotate(-90) scale(.8)"/><use href="#p-court" transform="translate(284 116) rotate(-90) scale(.8)"/>
+          </g>
+          <g class="plan-area is-on" data-plan="bar" tabindex="0" role="button" aria-label="Club house, spogliatoi e terzo tempo">
+            <rect x="180" y="130" width="42" height="70" rx="5" fill="#f4f6f7"/>
+            <rect x="186" y="136" width="30" height="58" rx="3" fill="#293133"/>
+            <g fill="#e3f53c"><circle cx="234" cy="146" r="6"/><circle cx="234" cy="166" r="6"/><circle cx="234" cy="186" r="6"/></g>
+            <rect x="180" y="212" width="42" height="26" rx="5" fill="#e9edef"/>
           </g>
         </svg>
       </div>
 
       <div class="plan-info" aria-live="polite">
         <div class="seg seg-wrap" role="group" aria-label="Zone del centro">
-          <button type="button" data-plan-btn="tennis" aria-pressed="true">Tennis</button>
+          <button type="button" data-plan-btn="tennis" aria-pressed="false">Tennis</button>
           <button type="button" data-plan-btn="padel" aria-pressed="false">Padel</button>
-          <button type="button" data-plan-btn="bar" aria-pressed="false">Terzo tempo</button>
+          <button type="button" data-plan-btn="bar" aria-pressed="false">Club house</button>
           <button type="button" data-plan-btn="verde" aria-pressed="false">Area verde</button>
         </div>
-        <h3 id="plan-title">4 campi da tennis</h3>
-        <p id="plan-text">All'aperto nella bella stagione, al coperto d'inverno: si gioca tutto l'anno, anche la sera con le luci.</p>
+        <h3 id="plan-title">Tutto il centro</h3>
+        <p id="plan-text">Dal cancello: i tennis a sinistra, la club house al centro, il verde subito a destra e il padel in fondo. Tocca una zona per avvicinarti.</p>
       </div>
     </div>
 
@@ -462,10 +464,9 @@
 <section class="sec" id="regali" aria-labelledby="regali-title">
   <div class="wrap duo">
     <div class="gift">
-      <img src="img/gift-card.webp" alt="Gift card Guizza Plus Center ricaricabile da 100 euro" width="1000" height="600" loading="lazy">
       <h2 id="regali-title">Regala una partita</h2>
-      <p>Le gift card del Guizza Plus Center esistono in due versioni: un affitto campo oppure un credito da € 100. Le trovi in segreteria.</p>
-      <a class="btn btn-ink" href="#contatti" data-topic="Vorrei una gift card">Chiedi una gift card</a>
+      <p>Gift card del Guizza Plus Center: per informazioni chiedi in segreteria.</p>
+      <a class="btn btn-ink" href="#contatti" data-topic="Vorrei informazioni sulla gift card">Chiedi in segreteria</a>
     </div>
     <div class="shop">
       <h3>In segreteria trovi anche</h3>
